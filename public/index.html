@@ -7,6 +7,7 @@
   <meta name="description" content="Мясные деликатесы ручной работы по уникальным рецептам. Стейки, мясные чипсы, копчёная колбаса. Сделано в Сочи, на альпийских лугах. Доставка по Сочи и России.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -14,7 +15,7 @@
   <header class="header" id="header">
     <div class="container header__inner">
       <a href="/" class="logo">
-        <span class="logo__icon">🏔️</span>
+        <i class="bi bi-snow2 logo__icon"></i>
         <div class="logo__text">
           <span class="logo__name">Альпийский Луг</span>
           <span class="logo__sub">Мясные деликатесы · Сочи</span>
@@ -30,7 +31,7 @@
       </nav>
       <div class="header__actions">
         <button class="cart-btn" id="cartBtn" aria-label="Корзина">
-          🛒 <span class="cart-btn__count" id="cartCount">0</span>
+          <i class="bi bi-bag"></i> <span class="cart-btn__count" id="cartCount">0</span>
         </button>
         <button class="burger" id="burger" aria-label="Меню">
           <span></span><span></span><span></span>
@@ -46,8 +47,8 @@
       <h1 class="hero__title">Вкус альпийских лугов<br>в каждом кусочке</h1>
       <p class="hero__subtitle">Мясные деликатесы ручной работы по уникальным рецептам.<br>Сделано в Сочи, в предгорьях Кавказа.</p>
       <div class="hero__actions">
-        <a href="#catalog" class="btn btn--primary btn--lg">Перейти в каталог</a>
-        <a href="https://t.me/alpine_lug" target="_blank" class="btn btn--outline btn--lg">💬 Написать в Telegram</a>
+        <a href="#catalog" class="btn btn--primary btn--lg"><i class="bi bi-grid"></i> Перейти в каталог</a>
+        <a href="https://t.me/alpine_lug" target="_blank" class="btn btn--outline btn--lg"><i class="bi bi-telegram"></i> Написать в Telegram</a>
       </div>
     </div>
   </section>
@@ -56,22 +57,22 @@
   <section class="usp">
     <div class="container usp__grid">
       <div class="usp__item">
-        <span class="usp__icon">🤲</span>
+        <div class="usp__icon-wrap"><i class="bi bi-hand-index-thumb"></i></div>
         <h3>Ручная работа</h3>
         <p>Каждый продукт создан вручную по особому рецепту</p>
       </div>
       <div class="usp__item">
-        <span class="usp__icon">🏔️</span>
+        <div class="usp__icon-wrap"><i class="bi bi-tree"></i></div>
         <h3>Альпийские луга</h3>
         <p>Экологически чистая зона предгорий Кавказа</p>
       </div>
       <div class="usp__item">
-        <span class="usp__icon">🚚</span>
+        <div class="usp__icon-wrap"><i class="bi bi-truck"></i></div>
         <h3>Доставка по Сочи</h3>
         <p>От Адлера до Лазаревского — в день заказа</p>
       </div>
       <div class="usp__item">
-        <span class="usp__icon">✨</span>
+        <div class="usp__icon-wrap"><i class="bi bi-award"></i></div>
         <h3>Особый рецепт</h3>
         <p>Уникальные вкусы, которых нет больше нигде</p>
       </div>
@@ -105,14 +106,14 @@
         <p>Каждый стейк, каждая колбаса и каждый чипс — это результат ручной работы по уникальному рецепту, который передаётся и совершенствуется годами.</p>
         <p>Мы не гонимся за объёмами. Мы гонимся за вкусом.</p>
         <div class="about__features">
-          <div class="about__feature">🌿 Натуральные ингредиенты</div>
-          <div class="about__feature">🔥 Копчение на горных травах</div>
-          <div class="about__feature">❄️ Сухое вызревание стейков</div>
-          <div class="about__feature">📦 Вакуумная упаковка</div>
+          <div class="about__feature"><i class="bi bi-leaf"></i> Натуральные ингредиенты</div>
+          <div class="about__feature"><i class="bi bi-fire"></i> Копчение на горных травах</div>
+          <div class="about__feature"><i class="bi bi-snow"></i> Сухое вызревание стейков</div>
+          <div class="about__feature"><i class="bi bi-box-seam"></i> Вакуумная упаковка</div>
         </div>
       </div>
       <div class="about__image">
-        <div class="about__placeholder">🏔️<br>Фото производства</div>
+        <div class="about__placeholder"><i class="bi bi-image"></i><br>Фото производства</div>
       </div>
     </div>
   </section>
@@ -123,7 +124,7 @@
       <h2 class="section__title">Доставка и оплата</h2>
       <div class="delivery-grid">
         <div class="delivery-card">
-          <span class="delivery-card__icon">🏍️</span>
+          <div class="delivery-card__icon"><i class="bi bi-scooter"></i></div>
           <h3>По Сочи</h3>
           <p>От Адлера до Лазаревского — доставка в день заказа или на следующий день.</p>
           <ul>
@@ -134,18 +135,18 @@
           <p class="delivery-card__note">Бесплатно от 3000 ₽</p>
         </div>
         <div class="delivery-card">
-          <span class="delivery-card__icon">📦</span>
+          <div class="delivery-card__icon"><i class="bi bi-box-seam"></i></div>
           <h3>По России</h3>
           <p>СДЭК, Почта России. Термокоробка + хладоэлементы — ваш заказ доедет в лучшем виде.</p>
           <p class="delivery-card__note">Минимальный заказ 3000 ₽</p>
         </div>
         <div class="delivery-card">
-          <span class="delivery-card__icon">🏪</span>
+          <div class="delivery-card__icon"><i class="bi bi-shop"></i></div>
           <h3>Самовывоз</h3>
           <p>Заберите заказ самостоятельно по адресу в Сочи. Уточняйте у менеджера.</p>
         </div>
         <div class="delivery-card">
-          <span class="delivery-card__icon">💳</span>
+          <div class="delivery-card__icon"><i class="bi bi-credit-card"></i></div>
           <h3>Оплата</h3>
           <p>После оформления заказа наш менеджер свяжется с вами по телефону или в Telegram для подтверждения и согласования оплаты.</p>
           <p class="delivery-card__note">Наличные, перевод на карту</p>
@@ -174,7 +175,11 @@
         <form id="reviewForm" class="review-form">
           <input type="text" name="author" placeholder="Ваше имя" required>
           <div class="star-rating" id="starRating">
-            <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5" class="active">★</span>
+            <span data-v="1"><i class="bi bi-star-fill"></i></span>
+            <span data-v="2"><i class="bi bi-star-fill"></i></span>
+            <span data-v="3"><i class="bi bi-star-fill"></i></span>
+            <span data-v="4"><i class="bi bi-star-fill"></i></span>
+            <span data-v="5" class="active"><i class="bi bi-star-fill"></i></span>
           </div>
           <textarea name="text" placeholder="Ваш отзыв..." required rows="3"></textarea>
           <button type="submit" class="btn btn--primary">Отправить</button>
@@ -219,28 +224,28 @@
       <div class="contacts-grid">
         <div class="contacts-info">
           <div class="contacts-item">
-            <span>📍</span>
+            <i class="bi bi-geo-alt"></i>
             <div>
               <strong>Адрес</strong>
               <p>г. Сочи, Красная Поляна</p>
             </div>
           </div>
           <div class="contacts-item">
-            <span>📞</span>
+            <i class="bi bi-telephone"></i>
             <div>
               <strong>Телефон</strong>
               <p><a href="tel:+79001234567">+7 (900) 123-45-67</a></p>
             </div>
           </div>
           <div class="contacts-item">
-            <span>💬</span>
+            <i class="bi bi-telegram"></i>
             <div>
               <strong>Telegram</strong>
               <p><a href="https://t.me/alpine_lug" target="_blank">Написать в Telegram</a></p>
             </div>
           </div>
           <div class="contacts-item">
-            <span>🕐</span>
+            <i class="bi bi-clock"></i>
             <div>
               <strong>Режим работы</strong>
               <p>Пн-Вс: 9:00 — 21:00</p>
@@ -248,7 +253,7 @@
           </div>
         </div>
         <div class="contacts-map">
-          <div class="contacts-map__placeholder">🗺️ Здесь будет карта Яндекс</div>
+          <div class="contacts-map__placeholder"><i class="bi bi-map"></i> Здесь будет карта Яндекс</div>
         </div>
       </div>
     </div>
@@ -258,7 +263,7 @@
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <span class="logo__icon">🏔️</span>
+        <i class="bi bi-snow2 logo__icon"></i>
         <span class="logo__name">Альпийский Луг</span>
         <p>Мясные деликатесы ручной работы.<br>Сделано в Сочи, на альпийских лугах.</p>
       </div>
@@ -272,7 +277,7 @@
         <a href="/legal/oferta.html">Публичная оферта</a>
         <a href="/legal/privacy.html">Политика конфиденциальности</a>
       </div>
-      <p class="footer__copy">© 2024-2026 Альпийский Луг. Все права защищены.</p>
+      <p class="footer__copy">&copy; 2024-2026 Альпийский Луг. Все права защищены.</p>
     </div>
   </footer>
 
@@ -281,7 +286,7 @@
   <aside class="cart-sidebar" id="cartSidebar">
     <div class="cart-sidebar__header">
       <h2>Корзина</h2>
-      <button class="cart-sidebar__close" id="cartClose" aria-label="Закрыть корзину">✕</button>
+      <button class="cart-sidebar__close" id="cartClose" aria-label="Закрыть корзину"><i class="bi bi-x-lg"></i></button>
     </div>
     <div class="cart-sidebar__items" id="cartItems"></div>
     <div class="cart-sidebar__footer">
@@ -296,7 +301,7 @@
   <!-- Quick Order Modal -->
   <div class="modal-overlay" id="quickOrderOverlay">
     <div class="modal" id="quickOrderModal">
-      <button class="modal__close" id="quickOrderClose" aria-label="Закрыть">✕</button>
+      <button class="modal__close" id="quickOrderClose" aria-label="Закрыть"><i class="bi bi-x-lg"></i></button>
       <h2>Заказ в 1 клик</h2>
       <p class="modal__product" id="quickOrderProduct"></p>
       <form id="quickOrderForm">
@@ -313,7 +318,7 @@
   <!-- Checkout Modal -->
   <div class="modal-overlay" id="checkoutOverlay">
     <div class="modal modal--lg" id="checkoutModal">
-      <button class="modal__close" id="checkoutClose" aria-label="Закрыть">✕</button>
+      <button class="modal__close" id="checkoutClose" aria-label="Закрыть"><i class="bi bi-x-lg"></i></button>
       <h2>Оформление заказа</h2>
       <form id="checkoutForm">
         <div class="form-group">
@@ -373,13 +378,13 @@
   <div class="modal-overlay" id="successOverlay">
     <div class="modal" id="successModal">
       <div class="success-content">
-        <span class="success-icon">✅</span>
+        <div class="success-icon"><i class="bi bi-check-circle"></i></div>
         <h2>Спасибо за заказ!</h2>
         <p class="success-order-num" id="successOrderNum"></p>
         <p>Наш менеджер свяжется с вами в течение 15 минут (в рабочее время) по телефону или в Telegram для подтверждения заказа и согласования итоговой стоимости.</p>
         <div class="success-contacts">
-          <a href="tel:+79001234567" class="btn btn--outline">📞 Позвонить нам</a>
-          <a href="https://t.me/alpine_lug" target="_blank" class="btn btn--primary">💬 Telegram</a>
+          <a href="tel:+79001234567" class="btn btn--outline"><i class="bi bi-telephone"></i> Позвонить нам</a>
+          <a href="https://t.me/alpine_lug" target="_blank" class="btn btn--primary"><i class="bi bi-telegram"></i> Telegram</a>
         </div>
       </div>
     </div>
@@ -387,15 +392,15 @@
 
   <!-- Telegram Float Button -->
   <a href="https://t.me/alpine_lug" class="telegram-float" target="_blank" aria-label="Написать в Telegram">
-    💬
+    <i class="bi bi-telegram"></i>
   </a>
 
   <!-- Mobile Bottom Nav -->
   <nav class="mobile-nav">
-    <a href="#catalog" class="mobile-nav__item">🥩<span>Каталог</span></a>
-    <a href="tel:+79001234567" class="mobile-nav__item">�<span>Звонок</span></a>
-    <button class="mobile-nav__item" id="mobileCartBtn">🛒<span>Корзина (<span class="mobile-cart-count">0</span>)</span></button>
-    <a href="https://t.me/alpine_lug" target="_blank" class="mobile-nav__item">�<span>Telegram</span></a>
+    <a href="#catalog" class="mobile-nav__item"><i class="bi bi-grid"></i><span>Каталог</span></a>
+    <a href="tel:+79001234567" class="mobile-nav__item"><i class="bi bi-telephone"></i><span>Звонок</span></a>
+    <button class="mobile-nav__item" id="mobileCartBtn"><i class="bi bi-bag"></i><span>Корзина (<span class="mobile-cart-count">0</span>)</span></button>
+    <a href="https://t.me/alpine_lug" target="_blank" class="mobile-nav__item"><i class="bi bi-telegram"></i><span>Telegram</span></a>
   </nav>
 
   <script src="/js/app.js"></script>

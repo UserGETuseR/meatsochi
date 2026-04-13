@@ -61,7 +61,7 @@ function renderProducts() {
 
     const imageContent = p.image
       ? `<img src="${p.image}" alt="${p.name}" loading="lazy">`
-      : getCategoryEmoji(p.category_slug);
+      : getCategoryIcon(p.category_slug);
 
     const weightCalc = p.is_weighted ? `
       <div class="product-card__weight-calc">
@@ -80,7 +80,7 @@ function renderProducts() {
           <div class="product-card__category">${p.category_name}</div>
           <div class="product-card__name">${p.name}</div>
           <div class="product-card__desc">${truncate(p.description, 80)}</div>
-          ${p.weight ? `<div class="product-card__weight">⚖️ ${p.weight}</div>` : ''}
+          ${p.weight ? `<div class="product-card__weight"><i class="bi bi-rulers"></i> ${p.weight}</div>` : ''}
           <div class="product-card__price">${p.price.toLocaleString('ru')} ₽ <span class="product-card__price-unit">/ ${p.price_unit}</span></div>
           ${weightCalc}
           <div class="product-card__actions">
@@ -92,9 +92,15 @@ function renderProducts() {
   }).join('');
 }
 
-function getCategoryEmoji(slug) {
-  const map = { steyki: '🥩', chipsy: '🍖', kolbasy: '🌭', nabory: '🎁', 'v-dorogu': '🧳' };
-  return `<span style="font-size:64px">${map[slug] || '🥩'}</span>`;
+function getCategoryIcon(slug) {
+  const map = {
+    steyki: 'bi-fire',
+    chipsy: 'bi-lightning',
+    kolbasy: 'bi-award',
+    nabory: 'bi-gift',
+    'v-dorogu': 'bi-luggage'
+  };
+  return `<i class="bi ${map[slug] || 'bi-box'}"></i>`;
 }
 
 function truncate(str, len) {
@@ -195,7 +201,7 @@ function renderCartItems() {
   const approxNote = document.getElementById('cartApproxNote');
 
   if (!cart.length) {
-    container.innerHTML = '<div class="cart-empty"><span>🛒</span>Корзина пуста</div>';
+    container.innerHTML = '<div class="cart-empty"><i class="bi bi-bag"></i>Корзина пуста</div>';
     totalEl.textContent = '0';
     approxNote.style.display = 'none';
     return;
@@ -207,7 +213,7 @@ function renderCartItems() {
   container.innerHTML = cart.map((item, i) => {
     total += item.subtotal;
     if (item.is_weighted) hasWeighted = true;
-    const emoji = getCategoryEmoji(item.category_slug);
+    const icon = getCategoryIcon(item.category_slug);
 
     const qtyOrWeight = item.is_weighted
       ? `<div class="cart-item__weight-input">Вес: <input type="number" value="${parseInt(item.desired_weight)}" min="100" step="50" onchange="updateCartWeight(${i}, this.value)"> г</div>`
@@ -219,13 +225,13 @@ function renderCartItems() {
 
     return `
       <div class="cart-item">
-        <div class="cart-item__image">${emoji}</div>
+        <div class="cart-item__image">${icon}</div>
         <div class="cart-item__info">
           <div class="cart-item__name">${item.product_name}</div>
           ${qtyOrWeight}
           <div class="cart-item__bottom">
             <span class="cart-item__price">${item.subtotal.toLocaleString('ru')} ₽</span>
-            <button class="cart-item__remove" onclick="removeFromCart(${i})" aria-label="Удалить">🗑️</button>
+            <button class="cart-item__remove" onclick="removeFromCart(${i})" aria-label="Удалить"><i class="bi bi-trash3"></i></button>
           </div>
         </div>
       </div>`;
@@ -273,7 +279,7 @@ async function loadReviews() {
     <div class="review-card">
       <div class="review-card__header">
         <span class="review-card__author">${r.author}</span>
-        <span class="review-card__stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+        <span class="review-card__stars">${'<i class="bi bi-star-fill"></i>'.repeat(r.rating)}${'<i class="bi bi-star"></i>'.repeat(5 - r.rating)}</span>
       </div>
       <div class="review-card__text">${r.text}</div>
       <div class="review-card__date">${new Date(r.created_at).toLocaleDateString('ru')}</div>
