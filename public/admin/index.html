@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Админ-панель — Альпийский Луг</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar__brand">🏔️ Альпийский Луг</div>
+    <nav class="sidebar__nav">
+      <a href="#" class="sidebar__link active" data-section="dashboard">📊 Дашборд</a>
+      <a href="#" class="sidebar__link" data-section="orders">📦 Заказы</a>
+      <a href="#" class="sidebar__link" data-section="quick-orders">⚡ Быстрые заказы</a>
+      <a href="#" class="sidebar__link" data-section="products">🥩 Товары</a>
+      <a href="#" class="sidebar__link" data-section="categories">📁 Категории</a>
+      <a href="#" class="sidebar__link" data-section="reviews">⭐ Отзывы</a>
+      <a href="#" class="sidebar__link" data-section="blog">📝 Блог</a>
+    </nav>
+    <button class="sidebar__logout" id="logoutBtn">Выйти</button>
+  </aside>
+
+  <main class="main">
+    <!-- Dashboard -->
+    <section class="panel" id="panel-dashboard">
+      <h1>Дашборд</h1>
+      <div class="stats-grid" id="statsGrid"></div>
+    </section>
+
+    <!-- Orders -->
+    <section class="panel hidden" id="panel-orders">
+      <h1>Заказы</h1>
+      <div class="table-wrap" id="ordersTable"></div>
+    </section>
+
+    <!-- Quick Orders -->
+    <section class="panel hidden" id="panel-quick-orders">
+      <h1>Быстрые заказы (в 1 клик)</h1>
+      <div class="table-wrap" id="quickOrdersTable"></div>
+    </section>
+
+    <!-- Products -->
+    <section class="panel hidden" id="panel-products">
+      <h1>Товары <button class="btn-add" id="addProductBtn">+ Добавить</button></h1>
+      <div class="table-wrap" id="productsTable"></div>
+    </section>
+
+    <!-- Categories -->
+    <section class="panel hidden" id="panel-categories">
+      <h1>Категории <button class="btn-add" id="addCategoryBtn">+ Добавить</button></h1>
+      <div class="table-wrap" id="categoriesTable"></div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="panel hidden" id="panel-reviews">
+      <h1>Отзывы</h1>
+      <div class="table-wrap" id="reviewsTable"></div>
+    </section>
+
+    <!-- Blog -->
+    <section class="panel hidden" id="panel-blog">
+      <h1>Блог <button class="btn-add" id="addBlogBtn">+ Добавить</button></h1>
+      <div class="table-wrap" id="blogTable"></div>
+    </section>
+  </main>
+
+  <!-- Product Modal -->
+  <div class="admin-modal-overlay hidden" id="productModal">
+    <div class="admin-modal">
+      <h2 id="productModalTitle">Добавить товар</h2>
+      <form id="productForm" enctype="multipart/form-data">
+        <input type="hidden" name="id" id="pf_id">
+        <div class="fg"><label>Категория</label><select name="category_id" id="pf_category" required></select></div>
+        <div class="fg"><label>Название</label><input name="name" id="pf_name" required></div>
+        <div class="fg"><label>Описание</label><textarea name="description" id="pf_desc" rows="3"></textarea></div>
+        <div class="fg"><label>Состав</label><input name="composition" id="pf_comp"></div>
+        <div class="fg-row">
+          <div class="fg"><label>Цена</label><input type="number" name="price" id="pf_price" required></div>
+          <div class="fg"><label>Ед. изм.</label><select name="price_unit" id="pf_unit"><option value="шт">шт</option><option value="кг">кг</option></select></div>
+        </div>
+        <div class="fg"><label>Вес/объём</label><input name="weight" id="pf_weight" placeholder="300-500г"></div>
+        <div class="fg"><label>Фото</label><input type="file" name="image" accept="image/*"></div>
+        <div class="fg-row">
+          <label><input type="checkbox" name="is_weighted" id="pf_weighted"> Весовой товар</label>
+          <label><input type="checkbox" name="is_hit" id="pf_hit"> Хит</label>
+          <label><input type="checkbox" name="is_new" id="pf_new"> Новинка</label>
+        </div>
+        <div class="fg"><label>Хранение</label><input name="storage_info" id="pf_storage"></div>
+        <div class="fg"><label>Срок годности</label><input name="shelf_life" id="pf_shelf"></div>
+        <div class="fg-row">
+          <button type="submit" class="btn-save">Сохранить</button>
+          <button type="button" class="btn-cancel" onclick="closeAdminModal('productModal')">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Category Modal -->
+  <div class="admin-modal-overlay hidden" id="categoryModal">
+    <div class="admin-modal">
+      <h2 id="categoryModalTitle">Добавить категорию</h2>
+      <form id="categoryForm">
+        <input type="hidden" name="id" id="cf_id">
+        <div class="fg"><label>Название</label><input name="name" id="cf_name" required></div>
+        <div class="fg"><label>Slug</label><input name="slug" id="cf_slug" required></div>
+        <div class="fg"><label>Описание</label><textarea name="description" id="cf_desc" rows="2"></textarea></div>
+        <div class="fg"><label>Иконка (emoji)</label><input name="icon" id="cf_icon" placeholder="🥩"></div>
+        <div class="fg"><label>Порядок</label><input type="number" name="sort_order" id="cf_sort" value="0"></div>
+        <div class="fg-row">
+          <button type="submit" class="btn-save">Сохранить</button>
+          <button type="button" class="btn-cancel" onclick="closeAdminModal('categoryModal')">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Blog Modal -->
+  <div class="admin-modal-overlay hidden" id="blogModal">
+    <div class="admin-modal">
+      <h2 id="blogModalTitle">Добавить статью</h2>
+      <form id="blogForm">
+        <input type="hidden" name="id" id="bf_id">
+        <div class="fg"><label>Заголовок</label><input name="title" id="bf_title" required></div>
+        <div class="fg"><label>Slug</label><input name="slug" id="bf_slug" required></div>
+        <div class="fg"><label>Содержание</label><textarea name="content" id="bf_content" rows="8" required></textarea></div>
+        <label><input type="checkbox" name="is_published" id="bf_pub" checked> Опубликовано</label>
+        <div class="fg-row" style="margin-top:16px">
+          <button type="submit" class="btn-save">Сохранить</button>
+          <button type="button" class="btn-cancel" onclick="closeAdminModal('blogModal')">Отмена</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

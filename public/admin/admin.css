@@ -1,0 +1,88 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background: #f0f2f5; display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 240px; background: #1a1a1a; color: #fff; padding: 24px 16px;
+  display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0;
+}
+.sidebar__brand { font-size: 18px; font-weight: 700; margin-bottom: 32px; text-align: center; }
+.sidebar__nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.sidebar__link {
+  padding: 10px 14px; border-radius: 8px; color: rgba(255,255,255,0.7);
+  text-decoration: none; font-size: 14px; transition: 0.2s;
+}
+.sidebar__link:hover, .sidebar__link.active { background: rgba(255,255,255,0.1); color: #fff; }
+.sidebar__logout {
+  padding: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.6); border-radius: 8px; cursor: pointer; font-size: 13px;
+}
+.sidebar__logout:hover { background: rgba(255,0,0,0.1); color: #ff6b6b; }
+
+.main { margin-left: 240px; flex: 1; padding: 32px; }
+.panel h1 { font-size: 24px; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+.hidden { display: none !important; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.stat-card {
+  background: #fff; padding: 24px; border-radius: 12px; text-align: center;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.stat-card__value { font-size: 32px; font-weight: 700; color: #2D5016; }
+.stat-card__label { font-size: 13px; color: #999; margin-top: 4px; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+th { background: #f8f9fa; padding: 12px 16px; text-align: left; font-size: 12px; color: #666; font-weight: 600; text-transform: uppercase; }
+td { padding: 12px 16px; border-top: 1px solid #f0f0f0; font-size: 14px; vertical-align: top; }
+tr:hover td { background: #fafafa; }
+
+.btn-add {
+  padding: 8px 16px; background: #2D5016; color: #fff; border: none;
+  border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.btn-add:hover { background: #3a6b1e; }
+.btn-sm {
+  padding: 4px 10px; border: none; border-radius: 6px; font-size: 12px;
+  cursor: pointer; font-weight: 500;
+}
+.btn-edit { background: #e8f5e9; color: #2D5016; }
+.btn-del { background: #fce4ec; color: #c62828; }
+.btn-approve { background: #e8f5e9; color: #2D5016; }
+
+.status-badge {
+  padding: 4px 10px; border-radius: 50px; font-size: 11px; font-weight: 600;
+}
+.status-new { background: #fff3e0; color: #e65100; }
+.status-confirmed { background: #e8f5e9; color: #2e7d32; }
+.status-cancelled { background: #fce4ec; color: #c62828; }
+.status-done { background: #e3f2fd; color: #1565c0; }
+
+select.status-select { padding: 4px 8px; border: 1px solid #ddd; border-radius: 6px; font-size: 12px; }
+
+/* Modals */
+.admin-modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.admin-modal {
+  background: #fff; border-radius: 16px; padding: 32px; width: 100%; max-width: 560px;
+  max-height: 90vh; overflow-y: auto;
+}
+.admin-modal h2 { font-size: 20px; margin-bottom: 20px; color: #2D5016; }
+.fg { margin-bottom: 14px; }
+.fg label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 4px; color: #555; }
+.fg input, .fg select, .fg textarea {
+  width: 100%; padding: 10px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px;
+}
+.fg-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+.fg-row label { font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 4px; }
+.btn-save { padding: 10px 24px; background: #2D5016; color: #fff; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+.btn-cancel { padding: 10px 24px; background: #f0f0f0; color: #333; border: none; border-radius: 8px; cursor: pointer; }
+
+@media (max-width: 768px) {
+  .sidebar { width: 60px; padding: 16px 8px; }
+  .sidebar__brand { font-size: 14px; }
+  .sidebar__link { font-size: 0; text-align: center; padding: 10px; }
+  .sidebar__link::first-letter { font-size: 18px; }
+  .main { margin-left: 60px; padding: 16px; }
+}
